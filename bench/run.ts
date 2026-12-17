@@ -45,7 +45,14 @@
 //
 //   mise run bench -- [--runs <n>] [--oss <dir>] [--only <corpus,...>]
 import { $ } from "bun";
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
+import {
+  cpSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+} from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { dirname, extname, join } from "node:path";
 import * as prettierApi from "prettier";
@@ -653,8 +660,13 @@ for (let name of names.filter((name) => !only || only.includes(name))) {
   );
 }
 
-/** The plugins of dprint configs, by their npm packages, such as `@dprint/json@0.28.3`. */
+/**
+ * The plugins of dprint configs, by their npm packages, such as
+ * `@dprint/json@0.28.3`.
+ */
 function dprintPlugins(...configs: string[]): string {
-  let names = configs.flatMap((config) => [...readFileSync(config, "utf8").matchAll(/"npm:([^"]+)"/g)]);
+  let names = configs.flatMap((config) => [
+    ...readFileSync(config, "utf8").matchAll(/"npm:([^"]+)"/g),
+  ]);
   return names.map((match) => match[1]).join(", ");
 }
